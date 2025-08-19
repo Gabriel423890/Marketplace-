@@ -1,0 +1,73 @@
+!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalBazaar - Marketplace Internacional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌍 GlobalBazaar</h1>
+    <input type="text" id="searchInput" placeholder="🔍 Buscar produtos...">
+    <select id="currencySelect">
+      <option value="USD">USD $</option>
+      <option value="EUR">EUR €</option>
+      <option value="BRL">BRL R$</option>
+      <option value="AOA">AOA Kz</option>
+    </select>
+    <button id="cartBtn">🛒 Carrinho</button>
+    <button id="sellerBtn">Vender Produto</button>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Filtros</h2>
+      <label>Categoria:
+        <select id="categoryFilter">
+          <option value="">Todas</option>
+          <option value="eletronicos">Eletrônicos</option>
+          <option value="moda">Moda</option>
+          <option value="casa">Casa</option>
+        </select>
+      </label>
+      <label>Preço máximo:
+        <input type="number" id="priceFilter" placeholder="Ex: 100">
+      </label>
+    </aside>
+
+    <section id="productGrid">
+      <!-- Produtos vão aparecer aqui -->
+    </section>
+  </main>
+
+  <!-- Carrinho -->
+  <div id="cartDrawer" class="drawer">
+    <h2>Seu Carrinho</h2>
+    <ul id="cartList"></ul>
+    <p id="cartTotal">Total: $0</p>
+    <button onclick="checkout()">Finalizar Compra</button>
+    <button onclick="closeCart()">Fechar</button>
+  </div>
+
+  <!-- Formulário do Vendedor -->
+  <div id="sellerForm" class="modal">
+    <div class="modal-content">
+      <h2>Adicionar Produto</h2>
+      <input type="text" id="productName" placeholder="Nome do Produto">
+      <input type="number" id="productPrice" placeholder="Preço (USD)">
+      <select id="productCategory">
+        <option value="eletronicos">Eletrônicos</option>
+        <option value="moda">Moda</option>
+        <option value="casa">Casa</option>
+      </select>
+      <textarea id="productDesc" placeholder="Descrição"></textarea>
+      <input type="file" id="productImage">
+      <button onclick="addProduct()">Publicar</button>
+      <button onclick="closeSellerForm()">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
